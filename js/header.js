@@ -43,7 +43,7 @@
           <a href="/formations/conseiller-commercial.html">Conseiller Commercial (RNCP #37717)</a>
           <div class="dropdown-divider"></div>
           <div class="dropdown-label">Certifiantes</div>
-          <a href="/formations/haccp.html">Hygiène Alimentaire HACCP</a>
+          <a href="/formations/haccp.html">Maîtrise de l'hygiène alimentaire en restauration</a>
           <a href="/formations/gestion-conflits.html">Gestion des Conflits</a>
           <a href="/formations/gestes-postures.html">Gestes et Postures</a>
           <a href="/formations/prevention-harcelement.html">Prévention Harcèlement</a>
@@ -97,7 +97,7 @@
           <li><a href="/formations/employe-polyvalent.html">Employé Polyvalent</a></li>
           <li><a href="/formations/responsable-pme.html">Responsable de Petite ou Moyenne Structure</a></li>
           <li><a href="/formations/conseiller-commercial.html">Conseiller Commercial</a></li>
-          <li><a href="/formations/haccp.html">Hygiène HACCP</a></li>
+          <li><a href="/formations/haccp.html">Maîtrise de l'hygiène alimentaire en restauration</a></li>
           <li><a href="/formations/gestion-conflits.html">Gestion des Conflits</a></li>
         </ul>
       </div>
