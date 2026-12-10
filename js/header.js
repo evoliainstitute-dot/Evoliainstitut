@@ -65,6 +65,31 @@
 </nav>`;
   }
 
+  /* ── Bannière roulante : rentrée ── */
+  function injectPromoTicker(headerEl) {
+    if (document.querySelector('.promo-ticker')) return;
+    var msg = '<span class="promo-ticker__msg">🎓 Rentrée le <strong>4 janvier 2027</strong></span>' +
+              '<span class="promo-ticker__msg">Inscriptions ouvertes en alternance</span>' +
+              '<span class="promo-ticker__msg">Contactez-nous dès maintenant au 07 43 95 89 71</span>';
+    var group = '<div class="promo-ticker__group">' + msg + '</div>';
+    var bar = document.createElement('div');
+    bar.className = 'promo-ticker';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Annonce : rentrée le 4 janvier 2027');
+    bar.innerHTML =
+      '<div class="promo-ticker__viewport">' +
+        '<div class="promo-ticker__track">' + group +
+          '<div class="promo-ticker__group" aria-hidden="true">' + msg + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<a class="promo-ticker__call" href="tel:+33743958971">📞 Nous contacter</a>';
+    if (headerEl && headerEl.parentNode) {
+      headerEl.parentNode.insertBefore(bar, headerEl);
+    } else {
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+  }
+
   /* ── Shared Footer HTML ── */
   function getFooterHTML() {
     return `
@@ -139,6 +164,7 @@
                      path === '/index.html';
 
     var headerEl = document.getElementById('site-header');
+    injectPromoTicker(headerEl);
     if (headerEl) {
       if (isHomepage) {
         headerEl.innerHTML = getHeaderHTML();

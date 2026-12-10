@@ -559,3 +559,77 @@
   .hero { padding: 72px 0; }
   .page-hero { padding: 56px 0 48px; }
 }
+
+/* ── Bannière roulante (annonce rentrée) ── */
+.promo-ticker {
+  position: relative;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  background: var(--gradient-orange);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1;
+  min-height: 40px;
+  overflow: hidden;
+}
+.promo-ticker__viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
+}
+.promo-ticker__track {
+  display: flex;
+  width: max-content;
+  animation: promo-ticker-scroll 32s linear infinite;
+}
+.promo-ticker:hover .promo-ticker__track,
+.promo-ticker:focus-within .promo-ticker__track { animation-play-state: paused; }
+.promo-ticker__group { display: flex; flex-shrink: 0; }
+.promo-ticker__msg {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 0 28px;
+  letter-spacing: .02em;
+}
+.promo-ticker__msg::after {
+  content: '✦';
+  margin-left: 56px;
+  opacity: .6;
+  font-size: 10px;
+}
+.promo-ticker__msg strong { font-weight: 700; margin-left: .3em; }
+.promo-ticker__call {
+  flex-shrink: 0;
+  margin: 0 12px;
+  padding: 7px 16px;
+  background: #fff;
+  color: var(--color-orange-dark) !important;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.promo-ticker__call:hover,
+.promo-ticker__call:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,.18);
+}
+@keyframes promo-ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@media (max-width: 768px) {
+  .promo-ticker { font-size: 13px; min-height: 38px; }
+  .promo-ticker__call { margin: 0 8px; padding: 6px 12px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .promo-ticker__track { animation: none; }
+}
