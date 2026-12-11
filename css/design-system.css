@@ -926,6 +926,13 @@ blockquote, [class*="testimonial"], [class*="quote"] {
 .badge-qualiopi { background: rgba(255,255,255,.12) !important; border: 1.5px solid rgba(255,255,255,.45) !important; color: white !important; border-radius: 2px !important; font-size: 11px !important; }
 .badge-qualiopi--inverted { background: var(--gradient-teal) !important; border-color: transparent !important; }
 
+/* Texte blanc défini en ligne (titres et badges sur fond sombre ou coloré) — ne pas forcer en foncé */
+[style^="color:white"], [style^="color: white"],
+[style*=";color:white"], [style*="; color: white"], [style*="; color:white"] { color: #fff !important; }
+
+/* Carte d'appel à l'action teal (colonne latérale des articles) — ne pas devenir blanche */
+.card[style*="background:var(--color-teal)"] { background: var(--color-teal) !important; border-color: transparent !important; }
+
 /* Cartes blog & testimonials */
 .blog-card          { border-radius: 16px !important; }
 .testimonial-card   { border: 1px solid var(--color-border) !important; border-left: 1px solid var(--color-border) !important; padding: 40px 36px 32px !important; font-style: normal !important; color: var(--color-dark) !important; border-radius: 16px !important; }
